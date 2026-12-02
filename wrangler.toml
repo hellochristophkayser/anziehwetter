@@ -1,0 +1,13 @@
+name = "anziehwetter"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+
+[vars]
+DEFAULT_PLZ = "10245"
+# RADAR = "off"   # Regenradar abschalten
+
+# Speicher für aufgelöste Postleitzahlen und den letzten guten Screen.
+# ID nach "npx wrangler kv namespace create GEO" hier eintragen.
+[[kv_namespaces]]
+binding = "GEO"
+id = "HIER_KV_ID_EINTRAGEN"

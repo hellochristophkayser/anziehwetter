@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/api/screen" },
+    { "source": "/screen.svg", "destination": "/api/screen?format=svg" },
+    { "source": "/preview", "destination": "/api/screen?format=preview" }
+  ]
+}

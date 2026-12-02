@@ -1,0 +1,13 @@
+- keyname: plz
+  field_type: string
+  name: Postleitzahl
+  description: Wetter für dieses PLZ-Gebiet
+  default: "10245"
+  maxlength: 5
+  placeholder: "10245"
+
+- keyname: lat_lon
+  field_type: lat_lon
+  name: Genauer Ort
+  description: Optional, z. B. Kita oder Schule. Hat Vorrang vor der PLZ.
+  optional: true
