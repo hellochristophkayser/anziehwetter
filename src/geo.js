@@ -5,7 +5,8 @@ const KNOWN = {
   '10245': { lat: 52.5006, lon: 13.4648, name: 'Friedrichshain' },   // Friedrichshain, Mitte des PLZ-Gebiets (OpenStreetMap)
 };
 const memory = new Map();
-const UA = { 'User-Agent': 'anziehwetter-trmnl/1.0 (private TRMNL plugin)', 'Accept-Language': 'de' };
+// Im Browser keine eigenen Header (sonst CORS-Preflight, und den User-Agent setzt der Browser selbst)
+const UA = typeof document === 'undefined' ? { 'User-Agent': 'anziehwetter-trmnl/1.0 (private TRMNL plugin)', 'Accept-Language': 'de' } : {};
 
 export function parseLatLon(v) {
   if (!v) return null;
@@ -21,7 +22,7 @@ async function json(url, headers) {
 }
 
 const SOURCES = [
-  async plz => { const h = (await json(`https://nominatim.openstreetmap.org/search?postalcode=${plz}&country=de&format=json&limit=1`, UA))[0];
+  async plz => { const h = (await json(`https://nominatim.openstreetmap.org/search?postalcode=${plz}&country=de&format=json&limit=1&accept-language=de`, UA))[0];
     return h && { lat: +h.lat, lon: +h.lon, name: (h.display_name || '').split(',')[1]?.trim() }; },
   async plz => { const f = (await json(`https://photon.komoot.io/api/?q=${plz}%20Deutschland&limit=5&lang=de`, UA)).features || [];
     const h = f.find(x => x.properties?.name === plz) || f.find(x => x.properties?.postcode === plz && x.properties?.countrycode === 'DE');

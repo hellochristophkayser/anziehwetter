@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Anziehwetter">
+<meta name="theme-color" content="#000000">
+<title>Layout 1 · Antwort zuerst · Anziehwetter</title>
+<link rel="icon" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<script>document.documentElement.dataset.theme = localStorage.getItem('ck-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');</script>
+<style>
+:root{--font:'Inter',system-ui,sans-serif;--type-scale:1.2;--label:11px}
+[data-theme="dark"]{--inv:1;--bg:#000;--text:#fff;--dim:#8f8f8f;--rule:#1f1f1f;--legal:#8a8a8a;--logo-invert:0;color-scheme:dark}
+[data-theme="light"]{--inv:0;--bg:#fff;--text:#000;--dim:#6b6b6b;--rule:#e6e6e6;--legal:#767676;--logo-invert:1}
+*{margin:0;padding:0;box-sizing:border-box}
+html{font-size:calc(var(--type-scale) * 100%);overflow-x:hidden}
+body{font-family:var(--font);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .35s ease,color .35s ease}
+::selection{background:var(--text);color:var(--bg)}
+a{color:var(--text);text-decoration:none;transition:opacity .2s}a:hover{opacity:.65}
+button,input{font:inherit;color:inherit;background:none;border:0;border-radius:0}
+:focus-visible{outline:1px solid var(--text);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+.page{max-width:920px;margin:0 auto;padding:0 60px}
+
+/* Nav wie christophkayser.de */
+nav{display:flex;align-items:center;justify-content:space-between;padding:22px 32px;background:var(--bg)}
+.nav-left{display:flex;align-items:center;gap:18px}
+.nav-logo{width:52px;height:52px;display:flex}
+.nav-logo img{width:100%;height:100%;display:block;filter:invert(var(--logo-invert))}
+.nav-tagline{font-size:12px;line-height:1.35}
+.nav-tagline strong{font-weight:500;display:block}
+.nav-tagline small{display:block;font-size:10px;color:var(--dim);letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+.nav-right{display:flex;gap:16px;align-items:center}
+.nav-right a{font-size:12px;letter-spacing:.2px;display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+.nav-right a.dot::after{content:'.'}
+.nav-tools button{font-size:12px;color:var(--dim);min-width:44px;min-height:44px;padding:0 6px;cursor:pointer;transition:color .2s}
+.nav-tools button:hover{color:var(--text)}
+
+main{transition:opacity .3s}main.load{opacity:.35}
+
+/* Hero: die Antwort */
+.hero{padding:56px 0 72px;display:grid;grid-template-columns:1fr 340px;gap:40px;align-items:end}
+.hero .k{font-size:var(--label);color:var(--dim);letter-spacing:.2px;margin-bottom:22px}
+.hero h1{font-size:clamp(30px,4.6vw,46px);font-weight:400;letter-spacing:-.025em;line-height:1.1}
+.hero-text{margin-top:24px;font-size:1.125rem;line-height:1.7;max-width:600px;color:var(--dim)}
+.hero-text strong{font-weight:600;color:var(--text)}
+.obj{width:100%;aspect-ratio:1;position:relative}
+.obj svg{position:absolute;inset:0;width:100%;height:100%;filter:invert(var(--inv));transition:filter .35s ease}
+
+/* Abschnitte mit senkrechtem Etikett und Haarlinien-Zeilen wie „work.“ */
+.sec{position:relative}
+.sec + .sec .r:first-child{border-top:0}
+.set{margin-top:8px}
+.set .r{padding:14px 0}
+.sec > .page{position:relative}
+.side{position:absolute;left:8px;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;font-size:var(--label);color:var(--dim);letter-spacing:.2px;white-space:nowrap}
+.side::after{content:'.'}
+.r{display:grid;grid-template-columns:50px 1fr 150px;gap:32px;align-items:start;padding:24px 0;border-bottom:1px solid var(--rule)}
+.r:first-child{border-top:1px solid var(--rule)}
+.r-num{font-size:var(--label);color:var(--dim);padding-top:5px}
+.r-title{font-size:.9375rem;font-weight:600;line-height:1.3;letter-spacing:-.005em}
+.r-desc{font-size:.75rem;line-height:1.65;color:var(--dim);margin-top:10px;max-width:620px}
+.r-tag{font-size:var(--label);color:var(--dim);text-align:right;padding-top:5px;white-space:nowrap}
+.r svg{display:block;width:100%;height:48px;margin-top:16px;overflow:visible}
+.r svg text{font-size:10px;fill:var(--dim);font-family:var(--font)}
+
+.day{display:flex;flex-wrap:wrap;gap:24px 56px;align-items:baseline}
+.day div{font-size:clamp(20px,2.4vw,24px);letter-spacing:-.01em;line-height:1}
+.day sup{font-size:var(--label);color:var(--dim);margin-left:4px;vertical-align:super;letter-spacing:0}
+
+.where{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 28px}
+.where label{display:flex;align-items:baseline;gap:10px;font-size:var(--label);color:var(--dim)}
+.where input{width:6.5ch;font-size:.9375rem;font-weight:600;border-bottom:1px solid var(--rule)}
+.where input::placeholder{color:var(--legal)}
+.where button{font-size:12px;color:var(--text);border-bottom:1px solid var(--dim);padding-bottom:1px;cursor:pointer}
+.where button:hover{border-color:var(--text)}
+.err{margin-top:14px;font-size:var(--label);color:var(--dim)}
+
+footer{padding:48px 0 40px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;border-top:1px solid var(--rule);margin-top:48px}
+footer .foot-col{font-size:var(--label);line-height:1.8;color:var(--dim)}
+footer .foot-col strong{color:var(--text);font-weight:500;display:block;margin-bottom:6px}
+footer .foot-col.right{text-align:right}
+footer a{color:var(--dim)}footer a:hover{color:var(--text);opacity:1}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;gap:36px;padding:60px 0}
+  footer{grid-template-columns:1fr;gap:24px}footer .foot-col.right{text-align:left}
+}
+@media(max-width:700px){
+  .page{padding:0 20px}
+  .side{margin-top:28px}
+  .sec + .sec .r:first-child{border-top:1px solid var(--rule)}
+  nav{padding:12px 14px}
+  .side{position:static;transform:none;writing-mode:horizontal-tb;display:block;margin-bottom:14px}
+  .r{grid-template-columns:32px 1fr;gap:16px}
+  .r-tag{grid-column:2;text-align:left;padding-top:0}
+  .obj{width:100%;max-width:420px}
+}
+
+/* ===== Layout-Variante 1: Antwort zuerst ===== */
+main > *{width:100%}
+main{display:flex;flex-direction:column}
+.a-hero{order:1}.a-take{order:2}.a-rain{order:3}.a-day{order:4}.a-ort{order:5}.a-foot{order:6}
+.a-ort{margin-top:0}.a-ort .r:first-child{border-top:0}
+.sec + .sec .r:first-child{border-top:0}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-left">
+    <a href="https://christophkayser.de/" class="nav-logo" aria-label="Christoph Kayser"><img src="https://christophkayser.de/logo-mark.svg" alt="CK"></a>
+    <span class="nav-tagline"><strong>Christoph Kayser</strong><small>Building · Anziehwetter</small></span>
+  </div>
+  <div class="nav-right">
+    <a href="https://christophkayser.de/#building" class="dot">building</a>
+    <div class="nav-tools"><button id="theme" aria-label="Hell oder dunkel">◐</button></div>
+  </div>
+</nav>
+
+<main class="load" id="main">
+  <section class="sec set a-ort"><div class="page">
+    <span class="side">ort</span>
+    <div class="r"><div class="r-num"></div><div>
+      <div class="r-title" id="place">…</div>
+      <form class="where r-desc" id="f">
+        <label>PLZ <input id="plz" inputmode="numeric" maxlength="5" placeholder="10245" autocomplete="postal-code"></label>
+        <button type="button" id="geo">Mein Standort</button>
+      </form>
+    </div><div class="r-tag" id="meta"></div></div>
+    <p class="err" id="err" hidden></p>
+  </div></section>
+
+  <div class="page a-hero">
+    <section class="hero">
+      <div>
+        <div class="k" id="when">was zieh ich an?</div>
+        <h1 id="say">&nbsp;</h1>
+        <p class="hero-text" id="then"></p>
+      </div>
+      <div class="obj" id="obj" aria-hidden="true"></div>
+    </section>
+  </div>
+
+  <section class="sec a-take"><div class="page">
+    <span class="side">nimm mit</span>
+    <div id="take"></div>
+  </div></section>
+
+  <section class="sec a-rain"><div class="page">
+    <span class="side">regen</span>
+    <div id="rain"></div>
+  </div></section>
+
+  <section class="sec a-day"><div class="page">
+    <span class="side">der tag</span>
+    <div class="r"><div class="r-num"></div><div class="day" id="day"></div><div class="r-tag">Lufttemperatur</div></div>
+  </div></section>
+
+
+  <div class="page a-foot">
+    <footer>
+      <div class="foot-col"><strong>Anziehwetter</strong>Was die Kinder anziehen, was sie mitnehmen.<br>Ein Ding aus <a href="https://christophkayser.de/#building">building</a>.</div>
+      <div class="foot-col"><strong>Daten</strong><a href="https://open-meteo.com">Open-Meteo</a>, DWD ICON-D2, CC BY 4.0<br>Radar: <a href="https://brightsky.dev">Bright Sky</a> (DWD)<br>Ort: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></div>
+      <div class="foot-col right"><strong>Christoph Kayser</strong><a href="https://christophkayser.de/">christophkayser.de</a><br><a href="https://christophkayser.de/datenschutz.html">Datenschutz</a></div>
+    </footer>
+  </div>
+</main>
+
+<script type="module">
+import { rainPeriods, buildSlots, screenMode, fmtT, rainClass, H0 } from '../src/logic.js';
+import { planDay } from '../src/plan.js';
+import { fetchForecast, fetchRadar, buildDay } from '../src/weather.js';
+import { resolveLocation } from '../src/geo.js';
+import { berlinParts, addDays, dateLabel, hhmm } from '../src/time.js';
+import { kid } from '../src/kids.js';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const store = {   // PLZ-Cache und letzter guter Stand im Browser (ersetzt den KV-Speicher des Workers)
+  async get(k) { try { return JSON.parse(localStorage.getItem('aw:' + k)); } catch { return null; } },
+  async put(k, v) { try { localStorage.setItem('aw:' + k, v); } catch {} },
+};
+const q = new URLSearchParams(location.search);
+let where = q.get('ll') ? { ll: q.get('ll') } : q.get('plz') ? { plz: q.get('plz') } : JSON.parse(localStorage.getItem('aw:where') || '{"plz":"10245"}');
+
+// Wörter statt Piktogramme
+const TOP = { winterjacke: 'Winterjacke', jacke: 'Jacke', regenjacke: 'Regenjacke', pulli: 'Pullover', tshirt: 'T-Shirt' };
+const HEAD = { muetze: 'Mütze', kappe: 'Sonnenhut', kapuze: 'Kapuze' };
+const LEGS = { hose: 'lange Hose', kurz: 'kurze Hose', matschhose: 'Matschhose', schneehose: 'Schneehose' };
+const FEET = { winterstiefel: 'Winterstiefel', schuhe: 'Schuhe', sandalen: 'Sandalen', gummistiefel: 'Gummistiefel' };
+const ITEM = { ...TOP, ...HEAD, gummistiefel: 'Gummistiefel', nachcremen: 'Sonnencreme' };
+const SKY = { sonne: 'sonnig', teils: 'heiter', wolke: 'bewölkt', nebel: 'Nebel', niesel: 'Niesel', regen1: 'Regen', regen2: 'starker Regen', schnee: 'Schnee', gewitter: 'Gewitter' };
+const cap = s => s[0].toUpperCase() + s.slice(1);
+const deg = n => String(Math.round(n)).replace('-', '−') + '°';
+const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' und ' + a.at(-1);
+
+// Die beiden Mädchen als Objekt im schwarzen Quadrat (gezeichnet schwarz auf weiß, per Filter invertiert)
+const DEFS = `<defs><filter id="halo" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="2.2" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/><feMerge><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter><pattern id="chk" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#fff"/><rect width="2" height="2" fill="#000"/><rect x="2" y="2" width="2" height="2" fill="#000"/></pattern><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff"/><rect width="2.6" height="6" fill="#000"/></pattern></defs>`;
+function girls(o) {
+  const big = { l: [[35, 44], [18, 62], [30, 78]], r: [[65, 44], [76, 80]] };
+  const small = { l: [[35, 44], [22, 79]], r: [[65, 44], [80, 26], [86, 10]] };
+  const FB = 2.6, FK = FB * 0.68, base = 372;
+  return `<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">${DEFS}<rect width="400" height="400" fill="#fff"/>` +
+    `<g transform="translate(${170 - 50 * FB},${base - 136 * FB}) scale(${FB})">${kid(o, 'gross', big)}</g>` +
+    `<g filter="url(#halo)" transform="translate(${262 - 50 * FK},${base - 136 * FK}) scale(${FK})">${kid(o, 'klein', small)}</g></svg>`;
+}
+
+// Regen als Haarlinien-Leiste 6–22 Uhr, eine Säule je Viertelstunde, Jetzt als Strich
+function rainBar(day, nowH, tomorrow) {
+  const W = 640, H = 40, n = day.rain.length, bw = W / n;
+  let s = `<svg viewBox="0 0 ${W} ${H + 16}" preserveAspectRatio="none">`;
+  day.rain.forEach((v, i) => {
+    if (v < 0.1) return;
+    const h = Math.max(2, Math.min(1, v / 5) * H), past = !tomorrow && H0 + (i + 1) / 4 <= nowH;
+    s += `<rect x="${(i * bw).toFixed(1)}" y="${(H - h).toFixed(1)}" width="${(bw - 1).toFixed(1)}" height="${h.toFixed(1)}" fill="var(--text)" opacity="${past ? .3 : 1}"/>`;
+  });
+  s += `<line x1="0" y1="${H + .5}" x2="${W}" y2="${H + .5}" stroke="var(--rule)"/>`;
+  for (let h = 6; h <= 22; h += 4) {
+    const x = (h - H0) * 4 * bw;
+    s += `<line x1="${x}" y1="${H}" x2="${x}" y2="${H + 4}" stroke="var(--dim)"/><text x="${x}" y="${H + 15}" text-anchor="${h === 6 ? 'start' : h === 22 ? 'end' : 'middle'}">${h}</text>`;
+  }
+  if (!tomorrow && nowH > H0 && nowH < 22) { const x = (nowH - H0) * 4 * bw; s += `<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="var(--text)" stroke-dasharray="2 3"/>`; }
+  return s + '</svg>';
+}
+
+async function load() {
+  const clock = berlinParts(new Date());
+  const ov = /^(\d{1,2}):(\d{2})$/.exec(q.get('now') || '');
+  if (ov) { clock.hour = +ov[1]; clock.minute = +ov[2]; }
+  const loc = await resolveLocation(new URLSearchParams(where), { DEFAULT_PLZ: '10245', GEO: store });
+  if (loc.error) throw Object.assign(new Error(loc.hint || loc.error), { user: loc.error });
+  const mode = screenMode(clock.hour, clock.minute, 0);
+  const ymd = mode.tomorrow ? addDays(clock.ymd, 1) : clock.ymd;
+  const [fc, radar] = await Promise.all([fetchForecast(loc.lat, loc.lon), mode.tomorrow ? null : fetchRadar(loc.lat, loc.lon, new Date()).catch(() => null)]);
+  const day = buildDay(fc, ymd, radar);
+  const periods = rainPeriods(day), slots = buildSlots(day), plan = planDay(day, periods, mode.from);
+  if (slots[0]) slots[0].temp = slots[0].tempMin;
+  return { clock, loc, mode, ymd, day, periods, slots, plan, updated: hhmm(clock.hour, clock.minute) };
+}
+
+function paint(d) {
+  const { plan, day, periods, slots, mode, clock } = d, o = plan.outfit, sl = plan.slot;
+  // Aussage: Oberteil, Kopf, Winterzubehör
+  const main = [TOP[o.top], HEAD[o.head] || (plan.depF <= 7 ? 'Mütze' : null), o.scarf && 'Schal', o.gloves && 'Handschuhe'].filter(Boolean);
+  $('say').innerHTML = esc(list(main)) + '.';
+  const rest = [LEGS[o.legs], FEET[o.feet]].filter(Boolean);
+    $('then').innerHTML = `${esc(cap(list(rest)))}${o.cream ? ', vorher eincremen' : ''}. <strong class="num">${deg(sl.tempAvg)}</strong>, gefühlt <span class="num">${deg(plan.baseF)}</span>, ${SKY[sl.icon] || ''}.`;
+  $('when').textContent = (mode.tomorrow ? 'für morgen früh, ' : 'heute, ') + dateLabel(d.ymd) + '.';
+  $('obj').innerHTML = girls(o);
+
+  const pad = n => String(n).padStart(2, '0');
+  $('take').innerHTML = plan.items.length
+    ? plan.items.map((i, n) => `<div class="r"><div class="r-num">${pad(n + 1)}</div><div class="r-title">${esc(ITEM[i.kind] || i.kind)}</div><div class="r-tag">${esc(i.label || '')}</div></div>`).join('')
+    : `<div class="r"><div class="r-num">01</div><div><div class="r-title">Nichts</div><div class="r-desc">Was sie anhaben, reicht für den Tag.</div></div><div class="r-tag"></div></div>`;
+  const nowH = clock.hour + clock.minute / 60;
+  const ahead = periods.filter(p => mode.tomorrow || p.to > nowH);
+  const rt = ahead.length ? ahead.slice(0, 3).map(p => `${p.storm ? 'Gewitter' : p.snow ? 'Schnee' : cap(rainClass(p.max))} ${fmtT(p.from)}–${fmtT(p.to)}`).join(' · ') : 'Kein Regen';
+  $('rain').innerHTML = `<div class="r"><div class="r-num"></div><div><div class="r-title num">${esc(rt)}</div><div class="r-desc">Radar für die nächsten zwei Stunden, danach DWD-Modell, je Viertelstunde.</div>${rainBar(day, nowH, mode.tomorrow)}</div><div class="r-tag">6–22 Uhr</div></div>`;
+  $('day').innerHTML = slots.map(s => `<div class="num">${deg(s.temp)}<sup>${s.key}</sup></div>`).join('');
+  $('meta').textContent = `Stand ${d.updated}`;
+  $('place').textContent = d.loc.name || d.loc.label;
+  $('plz').value = where.plz || '';
+  $('geo').classList.toggle('on', !!where.ll);
+}
+
+async function render() {
+  $('main').classList.add('load'); $('err').hidden = true;
+  const key = `view:${where.plz || ''}:${where.ll || ''}`;
+  try {
+    const d = await load();
+    paint(d);
+  } catch (e) {
+    console.error(e);
+    $('err').textContent = e.user ? `${e.user}. ${e.message}` : 'Wetterdaten gerade nicht erreichbar. Neuer Versuch in 15 Minuten.';
+    $('err').hidden = false;
+  }
+  $('main').classList.remove('load');
+}
+
+$('f').addEventListener('submit', e => e.preventDefault());
+$('plz').addEventListener('input', e => {
+  const v = e.target.value.replace(/\D/g, '').slice(0, 5);
+  e.target.value = v;
+  if (v.length === 5) { where = { plz: v }; localStorage.setItem('aw:where', JSON.stringify(where)); render(); }
+});
+$('geo').addEventListener('click', () => {
+  if (!navigator.geolocation) return;
+  $('geo').textContent = 'Suche …';
+  navigator.geolocation.getCurrentPosition(pos => {
+    $('geo').textContent = 'Mein Standort';
+    where = { ll: `${pos.coords.latitude.toFixed(3)},${pos.coords.longitude.toFixed(3)}` };
+    localStorage.setItem('aw:where', JSON.stringify(where));
+    render();
+  }, () => { $('geo').textContent = 'Standort nicht freigegeben'; }, { timeout: 10000, maximumAge: 600000 });
+});
+$('theme').addEventListener('click', () => {
+  const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = t;
+  localStorage.setItem('ck-theme', t);
+});
+document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+setInterval(render, 15 * 60 * 1000);
+render();
+</script>
+</body>
+</html>
