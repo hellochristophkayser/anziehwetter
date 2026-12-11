@@ -261,7 +261,16 @@ function paint(d) {
   $('geo').classList.toggle('on', !!where.ll);
 }
 
+// Ort in der Adresse halten, damit der Link teilbar ist (?plz=10245 oder ?ll=52.5,13.4)
+function syncUrl() {
+  const u = new URL(location.href);
+  u.searchParams.delete('plz'); u.searchParams.delete('ll');
+  if (where.ll) u.searchParams.set('ll', where.ll); else if (where.plz) u.searchParams.set('plz', where.plz);
+  history.replaceState(null, '', u);
+}
+
 async function render() {
+  syncUrl();
   $('main').classList.add('load'); $('err').hidden = true;
   const key = `view:${where.plz || ''}:${where.ll || ''}`;
   try {
