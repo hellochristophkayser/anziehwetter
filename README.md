@@ -1,5 +1,7 @@
 # Anziehwetter – „Was zieh ich an?“ für TRMNL
 
+**Live im Browser:** [christophkayser.de/public/anziehwetter](https://christophkayser.de/public/anziehwetter/?plz=10245), die Postleitzahl steht im Link (`?plz=`). Lizenz: MIT.
+
 Ein TRMNL-Screen für Kinder: Eine große Figur zeigt, was sie **jetzt anziehen**. Daneben steht, was sie für später **mitnehmen** sollen. Darunter steht für die Eltern, wann es regnet und wie stark.
 
 - Wetter: DWD-Modell ICON-D2 (2 km, Regen alle 15 Minuten) über Open-Meteo
